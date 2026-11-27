@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --paper: 251 247 240;
+    --ink: 10 10 10;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: auto; /* Lenis takes over */
+    scroll-padding-top: 5rem; /* anchor links land below the fixed navbar */
+    -webkit-overflow-scrolling: touch; /* native momentum on iOS WebKit */
+  }
+
+  html.lenis {
+    height: auto;
+  }
+  html.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  html.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  html.lenis.lenis-stopped body {
+    overflow: hidden;
+  }
+  html.lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+
+  body {
+    @apply bg-paper text-ink-90 font-body antialiased;
+    background-color: #FBF7F0;
+    color: #0A0A0A;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #F4B400;
+    color: #0A0A0A;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display tracking-display-tight;
+    line-height: 1.1;
+  }
+
+  /* Focus rings — accessibility */
+  *:focus-visible {
+    outline: 2px solid #F4B400;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-container px-5 sm:px-8 lg:px-12;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .glass-dark {
+    background: rgba(10, 37, 64, 0.5);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #F4B400 0%, #F5C842 50%, #E63946 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-river {
+    background: linear-gradient(135deg, #7DD3D8 0%, #1F8A8A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-trilogy {
+    background: linear-gradient(135deg, #E63946 0%, #F4B400 50%, #0F7A2E 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, #F4B400 50%, transparent 100%);
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+  .mask-fade-t {
+    mask-image: linear-gradient(to top, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, black 60%, transparent 100%);
+  }
+
+  /* CSS containment — skip rendering of sections that are well off-screen.
+     `auto` makes the browser remember each section's real height once it has
+     been shown, so sections no longer snap back to the 1500px estimate when
+     they scroll away (that snapping forced repeated full-page re-layouts). */
+  .section-contain {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1500px;
+  }
+
+  /* Always-on decorative motion as pure CSS (compositor-only transforms),
+     replacing per-frame JavaScript loops. */
+  .animate-hero-float {
+    animation: heroFloat 7.5s ease-in-out infinite;
+  }
+  .animate-fish-drift-a {
+    animation: fishDriftA 18s ease-in-out infinite;
+  }
+  .animate-fish-drift-b {
+    animation: fishDriftB 22s ease-in-out infinite 2s;
+  }
+  .animate-badge-bubble {
+    animation-name: badgeBubble;
+    animation-timing-function: ease-out;
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0) rotate(-2.5deg); }
+  50% { transform: translateY(-22px) rotate(2.5deg); }
+}
+@keyframes fishDriftA {
+  0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+  25% { transform: translate(-30px, 8px) rotate(3deg); }
+  50% { transform: translate(-10px, -4px) rotate(-2deg); }
+  75% { transform: translate(-40px, 12px) rotate(4deg); }
+}
+@keyframes fishDriftB {
+  0%, 100% { transform: translate(0, 0) rotate(4deg) scaleX(-1); }
+  25% { transform: translate(24px, -6px) rotate(-3deg) scaleX(-1); }
+  50% { transform: translate(6px, 6px) rotate(5deg) scaleX(-1); }
+  75% { transform: translate(30px, -8px) rotate(-2deg) scaleX(-1); }
+}
+@keyframes badgeBubble {
+  0% { transform: translateY(-2px) scale(0.6); opacity: 0; }
+  35% { transform: translateY(-12px) scale(1); opacity: 0.85; }
+  100% { transform: translateY(-28px) scale(0.7); opacity: 0; }
+}
+
+/* Phones & tablets: frosted-glass blur inside the page is recomputed every
+   frame while bubbles move behind it. Drop it in <main> (the cards keep their
+   translucent fill); the navbar and pop-ups live outside <main> and keep it. */
+@media (max-width: 1023px) {
+  main [class*='backdrop-blur'],
+  main .glass,
+  main .glass-dark {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Mobile: backdrop-filter is GPU-expensive on phones. Soften XL/L blurs
+   to keep scroll smooth without losing the glass aesthetic entirely. */
+@media (max-width: 639px) {
+  .backdrop-blur-xl {
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+  }
+  .backdrop-blur-2xl {
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+  .backdrop-blur-md {
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+  }
+}

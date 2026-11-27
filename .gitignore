@@ -1,0 +1,21 @@
+# Dependencies & build output (npm install / npm run build recreate these)
+node_modules/
+dist/
+
+# Deploy packages — built locally and uploaded to cPanel
+*.zip
+
+# Raw source material — kept local, never published (the repo is public):
+# full book manuscripts and artwork, incoming files, internal briefs/reports
+_incoming/
+_archive/
+JUST ONE WISH/
+ONE LITTLE PRAYER/
+ONE BIG MIRACLE/
+*.docx
+
+# Local tooling & OS files
+.claude/
+.DS_Store
+Thumbs.db
+*.log

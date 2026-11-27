@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Favicon set -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Primary SEO -->
+    <title>Wonders from Ghana's Volta River — 4 Books, 7 Wonders of Every Child</title>
+    <meta
+      name="description"
+      content="One unforgettable little fish. Four luminous children's storybooks born in Ada, Ghana — where the Volta River kisses the Atlantic — bringing the 7 Wonders of Every Child to life. Week of Wonders at the UN, the 7 Weeks of Wonder tour and the Mass Naming Ceremony."
+    />
+    <meta name="theme-color" content="#0A2540" />
+    <meta name="author" content="Princess Asie Ocansey & Olufunmilola Serwa Babalola" />
+    <meta
+      name="keywords"
+      content="children's books Ghana, African children's stories, Volta River, naming ceremony, Ghanaian kradin, soul name, diaspora, Twi Ga Ewe, Princess Asie Ocansey, Nekotech, Just One Wish, One Little Prayer, One Big Miracle"
+    />
+    <link rel="canonical" href="https://wondersfromghana.com/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://wondersfromghana.com/" />
+    <meta property="og:title" content="Wonders from Ghana's Volta River — 4 Books, 7 Wonders of Every Child" />
+    <meta
+      property="og:description"
+      content="Four children's storybooks born in Ada, Ghana. One wish. One little prayer. One big miracle. One happy family."
+    />
+    <meta property="og:image" content="https://wondersfromghana.com/images/books/book-1-cover.jpg?v=2026-10-30" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Wonders from Ghana's Volta River" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Wonders from Ghana's Volta River" />
+    <meta name="twitter:description" content="Four children's storybooks born in Ada, Ghana — and the 7 Wonders of Every Child. Discover your Ghanaian soul name." />
+    <meta name="twitter:image" content="https://wondersfromghana.com/images/books/book-1-cover.jpg?v=2026-10-30" />
+
+    <!-- Fonts: Fraunces (display) + Bagel Fat One (playful) + Inter (body).
+         Loaded without blocking the first paint (media=print → all on load);
+         display=swap shows text in the fallback font until they arrive. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caprasimo&family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,200;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,600;1,9..144,700;1,9..144,800&family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caprasimo&family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,200;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,600;1,9..144,700;1,9..144,800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caprasimo&family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,200;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,600;1,9..144,700;1,9..144,800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <!-- Preload the hero images so they download alongside the JS instead of
+         after React renders. The fish is the LCP element on desktop, the
+         seaweed on phones. imagesrcset/imagesizes must match the <img> in
+         Hero.jsx so the browser reuses the preloaded file. -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/characters/fefeo-singing.webp"
+      imagesrcset="/images/characters/fefeo-singing-480.webp 480w, /images/characters/fefeo-singing-720.webp 720w, /images/characters/fefeo-singing.webp 1000w"
+      imagesizes="(min-width: 1024px) 520px, (min-width: 640px) 512px, 90vw"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <link rel="preload" as="image" href="/images/textures/seaweed-1.webp" type="image/webp" />
+    <link rel="preload" as="image" href="/images/textures/seaweed-2.webp" type="image/webp" />
+
+    <!-- Analytics preconnect — resolves DNS + TLS in parallel with page load
+         so the beacon script fetches immediately once activated in
+         src/config/analytics.js. No-op cost if the analytics provider is
+         disabled. -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+    <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+    <link rel="preconnect" href="https://static.cloudflareinsights.com" crossorigin />
+
+    <!-- Structured Data: BookSeries -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BookSeries",
+        "name": "Wonders from Ghana's Volta River",
+        "url": "https://wondersfromghana.com/",
+        "author": [
+          { "@type": "Person", "name": "Princess Asie Kabuki Ocansey" },
+          { "@type": "Person", "name": "Olufunmilola Serwa Babalola" }
+        ],
+        "publisher": { "@type": "Organization", "name": "Nekotech Center of Excellence" },
+        "numberOfBooks": 4,
+        "inLanguage": "en"
+      }
+    </script>
+  </head>
+  <body class="bg-paper">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
