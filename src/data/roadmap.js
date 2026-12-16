@@ -1,5 +1,3 @@
-import { wonderWeek } from './wonderWeek';
-
 /**
  * Arise for 150 Million Faceless Children — the road map to zero.
  *
@@ -54,7 +52,6 @@ export const roadmap = {
       place: 'New York',
       title: 'Wonders Weekend · UNICEF 80th Celebration',
       text: 'UN Headquarters & One UN Plaza: inauguration of the Founding Wonders Children\'s Champions.',
-      link: { label: 'RSVP', href: wonderWeek.rsvpUrl, external: true },
     },
     {
       start: '2027-01-06',
