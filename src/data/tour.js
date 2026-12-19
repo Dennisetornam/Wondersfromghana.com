@@ -28,7 +28,7 @@ export const finalWeek = {
   place: 'New York · February 11–14, 2027',
   days: [
     { day: 'Thu, Feb 11', what: 'Foot Washing Ceremony' },
-    { day: 'Fri, Feb 12', what: 'At UN Plaza: the Children\'s Champions are commissioned · evening concert' },
+    { day: 'Fri, Feb 12', what: 'At UN Plaza: evening concert' },
     { day: 'Sat, Feb 13', what: 'Families of Wonder gather in New York' },
     { day: 'Sun, Feb 14', what: 'Royal Love Families & Mass Naming Ceremony · One UN Plaza, 3:00–6:00 PM', highlight: true },
   ],

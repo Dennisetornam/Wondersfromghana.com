@@ -62,7 +62,7 @@ export const faq = [
   {
     cat: 'involved',
     q: 'How do I become a Children\'s Champion?',
-    a: 'Champions join the Wonders Global Fund — from $10,000 for the Honor Roll, with 10 Founding Champion seats from $100,000. The first Champions are commissioned at UN Plaza on February 12, 2027. Write to info@africa-uspresidentialforum.org.',
+    a: 'Champions join the Wonders Global Fund — from $10,000 for the Honor Roll, with 10 Founding Champion seats from $100,000. The first Champions are inaugurated in Ghana on March 4, 2027. Write to info@africa-uspresidentialforum.org.',
   },
   {
     cat: 'involved',

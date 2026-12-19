@@ -8,7 +8,7 @@ export const champions = {
   title: 'Top 100 Global Children\'s Champions',
   lead:
     'Each Champion carries one mandate: to help move the world from 150 million unregistered children under five to zero by 2030.',
-  commissioned: 'The first Champions are commissioned at UN Plaza on February 12, 2027, during the Final Week of Wonder.',
+  commissioned: 'The first Champions are inaugurated in Ghana on March 4, 2027.',
 
   tiers: [
     {

@@ -46,22 +46,6 @@ export const roadmap = {
       image: '/images/gallery/kabed/01-sm.webp',
     },
     {
-      start: '2026-12-11',
-      end: '2026-12-12',
-      when: '11–12 Dec 2026',
-      place: 'New York',
-      title: 'Wonders Weekend · UNICEF 80th Celebration',
-      text: 'UN Headquarters & One UN Plaza: inauguration of the Founding Wonders Children\'s Champions.',
-    },
-    {
-      start: '2027-01-06',
-      end: '2027-01-08',
-      when: '6–8 Jan 2027',
-      place: 'Accra',
-      title: 'Inaugural Transatlantic Peace Congress',
-      text: 'The diaspora is called home to Ghana: the Global Presidential VIP Diasporan Identity Reset and the Accra Peace Congress Declaration.',
-    },
-    {
       start: '2027-01-17',
       end: '2027-01-23',
       when: '17–23 Jan 2027',
