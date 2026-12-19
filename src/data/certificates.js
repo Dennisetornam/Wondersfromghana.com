@@ -18,12 +18,25 @@ export const certificates = {
   },
   kradin: {
     id: 'kradin',
-    name: 'Certified Ghanaian Name (Kradin)',
+    name: 'Certified Ghanaian Name (Kradin) · Child',
     short: 'Kradin Certificate',
+    audience: 'Child',
+    price: 'GHS 55.50',
     paystack: 'https://paystack.com/buy/wonders-certified-ghanaian-name-certificate',
     blurb:
       'A printable, sign-ready certificate bestowing your Ghanaian soul name — designed to be witnessed and held for generations.',
     color: '#FF8FA3', // friday rose
+  },
+  kradinAdult: {
+    id: 'kradinAdult',
+    name: 'Certified Ghanaian Name (Kradin) · Adult',
+    short: 'Kradin Certificate',
+    audience: 'Adult',
+    price: 'US$3',
+    paystack: 'https://paystack.shop/pay/wonders-ghanaian-name',
+    blurb:
+      'A printable, sign-ready certificate bestowing your Ghanaian soul name — designed to be witnessed and held for generations.',
+    color: '#FF8FA3',
   },
   membership: {
     id: 'membership',

@@ -10,6 +10,9 @@
  *   link     optional { label, href } shown after the text
  *   image    optional thumbnail — a past step with an image and an on-page
  *            link shows as a "recent recap" in the welcome pop-up
+ *   video    optional { src, poster, width, height, title, label, cta }:
+ *            plays under the step; while the step is Next up it plays in
+ *            Up Next and the pop-up shows a button (cta) to it
  */
 export const roadmap = {
   id: 'roadmap',
@@ -44,6 +47,23 @@ export const roadmap = {
       text: 'Just One Wish unveiled; Kay-Billie-Klaer International School becomes Founding Wonders Peace Hub No. 001.',
       link: { label: 'Read the recap', href: '#launch-recap' },
       image: '/images/gallery/kabed/01-sm.webp',
+    },
+    {
+      start: '2026-12-11',
+      end: '2026-12-11',
+      when: '11 Dec 2026',
+      place: 'Accra',
+      title: 'Wonders Peace Hub Academy launch',
+      text: 'On UNICEF\'s 80th anniversary, at Founding Peace Hub No. 001, Kay-Billie-Klaer International School: 7 trainers, 14 Wonders Ambassadors and a Prince and Princess of Peace in every class.',
+      video: {
+        src: '/videos/peace-hub-launch.mp4?v=2026-12-19',
+        poster: '/videos/peace-hub-launch-poster.webp?v=2026-12-19',
+        width: 1280,
+        height: 720,
+        title: 'Wonders Peace Hub Academy · Launch video',
+        label: 'Watch the launch video · 0:34',
+        cta: 'Watch the launch video',
+      },
     },
     {
       start: '2027-01-17',

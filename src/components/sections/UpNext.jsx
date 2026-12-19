@@ -10,6 +10,8 @@ import { FaWhatsapp } from 'react-icons/fa';
 import { Eyebrow } from '../ui/Eyebrow';
 import { RevealText } from '../ui/RevealText';
 import { Button } from '../ui/Button';
+import { StepVideo } from '../ui/StepVideo';
+import { cn } from '../../lib/utils';
 import { BubbleField } from '../animations/BubbleField';
 import { community } from '../../data/community';
 import { wonderWeek } from '../../data/wonderWeek';
@@ -103,7 +105,12 @@ export function UpNext() {
           <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-volta-gold/25 blur-3xl" />
           <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-volta-gold/70 to-transparent" />
 
-          <div className="relative grid items-center gap-8 md:grid-cols-[1fr_auto] lg:gap-12">
+          <div
+            className={cn(
+              'relative grid items-center gap-8 lg:gap-12',
+              next.video ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]' : 'md:grid-cols-[1fr_auto]'
+            )}
+          >
             <div>
               <div className="flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full bg-volta-gold/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-volta-gold ring-1 ring-volta-gold/40 sm:text-[11px]">
@@ -185,8 +192,11 @@ export function UpNext() {
               </a>
             </div>
 
-            {/* Ticket stub — the date at a glance (tablet and up) */}
-            {parts && (
+            {/* A step with a video shows it here; otherwise the ticket stub —
+                the date at a glance (tablet and up) */}
+            {next.video ? (
+              <StepVideo video={next.video} className="mx-auto max-w-2xl lg:max-w-none" />
+            ) : parts && (
               <div
                 aria-hidden
                 className="hidden w-44 shrink-0 flex-col items-center rounded-2xl bg-paper px-5 py-6 text-center text-deep shadow-[0_20px_45px_-20px_rgba(0,0,0,0.6)] md:flex lg:w-52"
