@@ -47,14 +47,6 @@ export const roadmap = {
       text: 'Just One Wish unveiled; Kay-Billie-Klaer International School becomes Founding Wonders Peace Hub No. 001.',
       link: { label: 'Read the recap', href: '#launch-recap' },
       image: '/images/gallery/kabed/01-sm.webp',
-    },
-    {
-      start: '2026-12-11',
-      end: '2026-12-11',
-      when: '11 Dec 2026',
-      place: 'Accra',
-      title: 'Wonders Peace Hub Academy launch',
-      text: 'On UNICEF\'s 80th anniversary, at Founding Peace Hub No. 001, Kay-Billie-Klaer International School: 7 trainers, 14 Wonders Ambassadors and a Prince and Princess of Peace in every class.',
       video: {
         src: '/videos/peace-hub-launch.mp4?v=2026-12-19',
         poster: '/videos/peace-hub-launch-poster.webp?v=2026-12-19',
