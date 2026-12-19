@@ -85,7 +85,7 @@ export const roadmap = {
       when: '15–22 Sep 2027',
       place: 'United Nations, New York',
       title: 'Wonders Week of Peace',
-      text: '7,000 foot washing and the expansion of Wonders Peace Hubs, on the way to 100 Hubs.',
+      text: '7,000 foot washing and the expansion of Wonders Peace Hubs, on the way to 120–1,200 Hubs across Ghana.',
     },
     {
       start: '2027-11-20',
@@ -98,8 +98,8 @@ export const roadmap = {
     {
       end: '2027-12-31',
       when: 'By the end of 2027',
-      title: '100 Wonders Peace Hubs',
-      text: 'From Founding Peace Hub No. 001 at Kay-Billie-Klaer International School to 100 Hubs, each with books, a flag and trained Wonders Ambassadors.',
+      title: '120–1,200 Wonders Peace Hubs in Ghana',
+      text: 'From Founding Peace Hub No. 001 at Kay-Billie-Klaer International School, the pilot, to 120–1,200 Hubs across Ghana, each with books, a flag and trained Wonders Ambassadors.',
     },
     {
       end: '2030-12-31',
