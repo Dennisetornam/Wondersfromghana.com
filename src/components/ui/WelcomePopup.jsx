@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HiX, HiOutlineExternalLink, HiOutlineCalendar, HiOutlineLocationMarker, HiArrowRight } from 'react-icons/hi';
+import { HiX, HiOutlineExternalLink, HiOutlineCalendar, HiOutlineLocationMarker, HiArrowRight, HiPlay } from 'react-icons/hi';
 import { Button } from './Button';
 import { scrollToSection } from './Deferred';
 import { roadmap, roadmapWithStatus } from '../../data/roadmap';
@@ -162,6 +162,20 @@ export function WelcomePopup() {
                         className="w-full sm:w-auto"
                       >
                         {next.link.label === 'RSVP' ? 'RSVP Now' : next.link.label}
+                      </Button>
+                    )}
+                    {!next.link && next.video && (
+                      <Button
+                        as="a"
+                        href="#up-next"
+                        onClick={(e) => goTo(e, '#up-next')}
+                        variant="primary"
+                        size="lg"
+                        magnetic={false}
+                        icon={<HiPlay size={17} />}
+                        className="w-full sm:w-auto"
+                      >
+                        {next.video.cta || next.video.label}
                       </Button>
                     )}
                     <a

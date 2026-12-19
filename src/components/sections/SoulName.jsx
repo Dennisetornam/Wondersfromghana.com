@@ -17,11 +17,13 @@ export function SoulName() {
   const [lang, setLang] = useState('akan');
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
-  const [certOpen, setCertOpen] = useState(false);
+  // The certificate just bought (child or adult) — opens the celebration
+  const [boughtCert, setBoughtCert] = useState(null);
+  const kradinCerts = [certificates.kradin, certificates.kradinAdult];
 
-  function buyKradinCertificate() {
-    window.open(certificates.kradin.paystack, '_blank', 'noopener,noreferrer');
-    setCertOpen(true);
+  function buyKradinCertificate(cert) {
+    window.open(cert.paystack, '_blank', 'noopener,noreferrer');
+    setBoughtCert(cert);
   }
 
   function reveal(e) {
@@ -184,16 +186,37 @@ export function SoulName() {
                     >
                       Reveal My Soul Name
                     </Button>
-                    <button
-                      type="button"
-                      onClick={buyKradinCertificate}
-                      className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full border border-volta-gold/60 bg-volta-gold/10 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-volta-gold backdrop-blur-md transition-all duration-300 hover:bg-volta-gold/20 hover:border-volta-gold sm:text-sm"
+                    <div
+                      role="group"
+                      aria-labelledby="kradin-cert-label"
+                      className="rounded-3xl border border-volta-gold/40 bg-volta-gold/[0.06] p-3 backdrop-blur-md"
                     >
-                      <span aria-hidden className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-volta-gold/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-                      <span className="relative text-base">🪪</span>
-                      <span className="relative">Get Your Ghanaian Name (Kradin) Certificate</span>
-                      <span className="relative shrink-0 transition-transform group-hover:translate-x-0.5">↗</span>
-                    </button>
+                      <p
+                        id="kradin-cert-label"
+                        className="mb-2.5 px-1 text-center text-[11px] font-semibold uppercase leading-relaxed tracking-[0.18em] text-volta-gold [text-wrap:balance] sm:text-xs"
+                      >
+                        <span aria-hidden className="mr-1.5 align-[-1px] text-sm">🪪</span>
+                        Get Your Ghanaian Name (Kradin) Certificate
+                      </p>
+                      <div className="grid grid-cols-2 gap-2">
+                        {kradinCerts.map((c) => (
+                          <button
+                            key={c.id}
+                            type="button"
+                            onClick={() => buyKradinCertificate(c)}
+                            aria-label={`${c.name}, ${c.price} — opens Paystack in a new tab`}
+                            className="group relative flex min-h-[3.25rem] flex-col items-center justify-center overflow-hidden rounded-2xl border border-volta-gold/60 bg-volta-gold/10 px-3 py-2.5 text-volta-gold transition-all duration-300 hover:border-volta-gold hover:bg-volta-gold/20"
+                          >
+                            <span aria-hidden className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-volta-gold/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                            <span className="relative inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold uppercase tracking-[0.16em]">
+                              {c.audience}
+                              <span aria-hidden className="shrink-0 transition-transform group-hover:translate-x-0.5">↗</span>
+                            </span>
+                            <span className="relative mt-0.5 text-xs text-paper/75">{c.price}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   </div>
 
                   <p className="text-center text-xs text-paper/50">
@@ -424,9 +447,9 @@ export function SoulName() {
       </div>
 
       <CertificateCelebration
-        open={certOpen}
-        onClose={() => setCertOpen(false)}
-        cert={certificates.kradin}
+        open={!!boughtCert}
+        onClose={() => setBoughtCert(null)}
+        cert={boughtCert ?? certificates.kradin}
       />
     </section>
   );

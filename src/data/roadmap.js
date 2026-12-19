@@ -1,5 +1,3 @@
-import { wonderWeek } from './wonderWeek';
-
 /**
  * Arise for 150 Million Faceless Children — the road map to zero.
  *
@@ -12,6 +10,9 @@ import { wonderWeek } from './wonderWeek';
  *   link     optional { label, href } shown after the text
  *   image    optional thumbnail — a past step with an image and an on-page
  *            link shows as a "recent recap" in the welcome pop-up
+ *   video    optional { src, poster, width, height, title, label, cta }:
+ *            plays under the step; while the step is Next up it plays in
+ *            Up Next and the pop-up shows a button (cta) to it
  */
 export const roadmap = {
   id: 'roadmap',
@@ -46,23 +47,15 @@ export const roadmap = {
       text: 'Just One Wish unveiled; Kay-Billie-Klaer International School becomes Founding Wonders Peace Hub No. 001.',
       link: { label: 'Read the recap', href: '#launch-recap' },
       image: '/images/gallery/kabed/01-sm.webp',
-    },
-    {
-      start: '2026-12-11',
-      end: '2026-12-12',
-      when: '11–12 Dec 2026',
-      place: 'New York',
-      title: 'Wonders Weekend · UNICEF 80th Celebration',
-      text: 'UN Headquarters & One UN Plaza: inauguration of the Founding Wonders Children\'s Champions.',
-      link: { label: 'RSVP', href: wonderWeek.rsvpUrl, external: true },
-    },
-    {
-      start: '2027-01-06',
-      end: '2027-01-08',
-      when: '6–8 Jan 2027',
-      place: 'Accra',
-      title: 'Inaugural Transatlantic Peace Congress',
-      text: 'The diaspora is called home to Ghana: the Global Presidential VIP Diasporan Identity Reset and the Accra Peace Congress Declaration.',
+      video: {
+        src: '/videos/peace-hub-launch.mp4?v=2026-12-19',
+        poster: '/videos/peace-hub-launch-poster.webp?v=2026-12-19',
+        width: 1280,
+        height: 720,
+        title: 'Wonders Peace Hub Academy · Launch video',
+        label: 'Watch the launch video · 0:34',
+        cta: 'Watch the launch video',
+      },
     },
     {
       start: '2027-01-17',
@@ -92,7 +85,7 @@ export const roadmap = {
       when: '15–22 Sep 2027',
       place: 'United Nations, New York',
       title: 'Wonders Week of Peace',
-      text: '7,000 foot washing and the expansion of Wonders Peace Hubs, on the way to 100 Hubs.',
+      text: '7,000 foot washing and the expansion of Wonders Peace Hubs, on the way to 120–1,200 Hubs across Ghana.',
     },
     {
       start: '2027-11-20',
@@ -105,8 +98,8 @@ export const roadmap = {
     {
       end: '2027-12-31',
       when: 'By the end of 2027',
-      title: '100 Wonders Peace Hubs',
-      text: 'From Founding Peace Hub No. 001 at Kay-Billie-Klaer International School to 100 Hubs, each with books, a flag and trained Wonders Ambassadors.',
+      title: '120–1,200 Wonders Peace Hubs in Ghana',
+      text: 'From Founding Peace Hub No. 001 at Kay-Billie-Klaer International School, the pilot, to 120–1,200 Hubs across Ghana, each with books, a flag and trained Wonders Ambassadors.',
     },
     {
       end: '2030-12-31',

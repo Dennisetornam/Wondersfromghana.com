@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { HiPlay, HiOutlineExternalLink, HiArrowDown } from 'react-icons/hi';
 import { Eyebrow } from '../ui/Eyebrow';
 import { RevealText } from '../ui/RevealText';
+import { StepVideo } from '../ui/StepVideo';
 import { cn } from '../../lib/utils';
 import { roadmap, roadmapWithStatus } from '../../data/roadmap';
 
@@ -214,6 +215,19 @@ function Step({ step, last, index }) {
             {link.external && <HiOutlineExternalLink size={16} aria-hidden />}
           </a>
         )}
+        {/* The next step's video plays in Up Next; any other step plays it here */}
+        {step.video &&
+          (isNext ? (
+            <a
+              href="#up-next"
+              className="mt-3.5 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-volta-gold px-5 text-sm font-semibold text-deep shadow-[0_10px_25px_-10px_rgba(244,180,0,0.9)] transition hover:-translate-y-0.5 hover:bg-[#FFC21A]"
+            >
+              <HiPlay size={16} aria-hidden />
+              {step.video.cta || step.video.label}
+            </a>
+          ) : (
+            <StepVideo video={step.video} className="mt-4 max-w-xl" />
+          ))}
       </div>
     </motion.li>
   );

@@ -69,7 +69,7 @@ export const wonderWeek = {
   enquiryEmail: 'info@wondersfromghana.com',
   // Bookings are taken by the African-U.S. Presidential Forum. One link for
   // every RSVP button on the page (Week of Wonders + the roadmap).
-  rsvpUrl: 'https://african-presidentialfo-git-bd609d-royalhealthhubgh-oss-projects.vercel.app/un-plaza.html',
+  rsvpUrl: 'https://africa-uspresidentialforum.org/un-plaza',
   rsvpHost: 'the Africa-US Presidential Forum RSVP page',
 
   brochure: {
